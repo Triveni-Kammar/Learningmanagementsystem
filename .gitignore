@@ -1,0 +1,17 @@
+users.db
+__pycache__/
+.vscode/
+.env
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+bin/
+lib/
+include/
+obj/
+node_modules/
+.DS_Store

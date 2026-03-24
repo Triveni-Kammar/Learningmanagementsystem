@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     if (!courseId) {
         alert('No course specified');
-        window.location.href = 'dashboard.html';
+        window.location.href = '/dashboard';
         return;
     }
 

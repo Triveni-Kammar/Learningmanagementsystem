@@ -552,25 +552,25 @@
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a href="index.html" class="logo">Code<span>Canvas</span></a>
+                <a href="/" class="logo">Code<span>Canvas</span></a>
             </div>
             
             <nav class="sidebar-nav">
                 <ul>
                     <li>
-                        <a href="dashboard.html">
+                        <a href="{{ url_for('dashboard') }}">
                             <i class="fas fa-home"></i>
                             <span>Dashboard</span>
                         </a>
                     </li>
                     <li class="active">
-                        <a href="my-courses.html">
+                        <a href="{{ url_for('mycourses') }}">
                             <i class="fas fa-book-open"></i>
                             <span>My Courses</span>
                         </a>
                     </li>
                     <li>
-                        <a href="certificates.html">
+                        <a href="{{ url_for('certificates') }}">
                             <i class="fas fa-certificate"></i>
                             <span>Certificates</span>
                         </a>
@@ -579,7 +579,7 @@
                 
                 <ul class="sidebar-bottom">
                     <li>
-                        <a href="settings.html">
+                        <a href="{{ url_for('settings') }}">
                             <i class="fas fa-cog"></i>
                             <span>Settings</span>
                         </a>
@@ -595,9 +595,9 @@
             
             <div class="sidebar-footer">
                 <div class="user-mini">
-                    <div class="user-avatar-small" id="sidebarAvatar">JD</div>
+                    <div class="user-avatar-small" id="sidebarAvatar">{{ session.get("user_name", "U")[0]|upper }}</div>
                     <div class="user-info">
-                        <div class="user-name" id="sidebarName">John Doe</div>
+                        <div class="user-name" id="sidebarName">{{ session.get("user_name", "Student") }}</div>
                         <div class="user-role">Student</div>
                     </div>
                 </div>
@@ -625,7 +625,7 @@
                         <span class="notification-dot"></span>
                     </div>
                     
-                    <div class="user-avatar" id="headerAvatar">JD</div>
+                    <div class="user-avatar" id="headerAvatar">{{ session.get("user_name", "U")[0]|upper }}</div>
                 </div>
             </header>
 
@@ -655,7 +655,7 @@
             let enrolledCourses = JSON.parse(localStorage.getItem('enrolledCourses')) || [];
             
             // Filter out any courses that don't have a valid purchase from checkout
-            // Only keep courses that were purchased through the payment process
+            // Only keep courses that were purchased through payment process
             const validPurchasedCourses = enrolledCourses.filter(course => {
                 // Check if course has a valid purchase timestamp and came from checkout
                 return course.purchasedFromCheckout === true || 
@@ -675,16 +675,29 @@
 
         // Load user data
         function loadUserData() {
-            const user = JSON.parse(localStorage.getItem('lms_user')) || {
-                name: 'John Doe',
-                email: 'john@example.com',
-                avatar: 'JD'
+            {% if "user" in session %}
+            const user = {
+                name: '{{ session.get("user_name", "Student") }}',
+                email: '{{ session.get("user_email", "") }}',
+                avatar: '{{ session.get("user_name", "St")[0]|upper }}'
             };
+            {% else %}
+            const user = {
+                name: 'Student User',
+                email: 'student@codecanvas.com',
+                avatar: 'SU'
+            };
+            {% endif %}
 
-            const avatarText = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
-            document.getElementById('sidebarName').textContent = user.name;
-            document.getElementById('sidebarAvatar').textContent = avatarText;
-            document.getElementById('headerAvatar').textContent = avatarText;
+            const avatarText = user.avatar || user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            
+            const sidebarName = document.getElementById('sidebarName');
+            const sidebarAvatar = document.getElementById('sidebarAvatar');
+            const headerAvatar = document.getElementById('headerAvatar');
+            
+            if(sidebarName) sidebarName.textContent = user.name;
+            if(sidebarAvatar) sidebarAvatar.textContent = avatarText;
+            if(headerAvatar) headerAvatar.textContent = avatarText;
         }
 
         // Load ONLY purchased courses (no samples/demos)
@@ -789,7 +802,7 @@
                                     <i class="fas fa-shopping-cart"></i>
                                     <h3>No Purchased Courses Yet</h3>
                                     <p>You haven't purchased any courses yet. Browse our courses and start learning!</p>
-                                    <a href="courses.html" class="btn-primary">Browse Courses</a>
+                                    <a href="{{ url_for('courses') }}" class="btn-primary">Browse Courses</a>
                                 </div>
                             `;
                         } else if (filter === 'in-progress') {
@@ -798,7 +811,7 @@
                                     <i class="fas fa-play-circle"></i>
                                     <h3>No Courses In Progress</h3>
                                     <p>Start any of your purchased courses to see them here</p>
-                                    <a href="courses.html" class="btn-primary">Browse Courses</a>
+                                    <a href="{{ url_for('courses') }}" class="btn-primary">Browse Courses</a>
                                 </div>
                             `;
                         } else if (filter === 'completed') {
@@ -807,7 +820,7 @@
                                     <i class="fas fa-trophy"></i>
                                     <h3>No Completed Courses Yet</h3>
                                     <p>Keep learning and complete your purchased courses to earn certificates!</p>
-                                    <a href="courses.html" class="btn-primary">Continue Learning</a>
+                                    <a href="{{ url_for('courses') }}" class="btn-primary">Continue Learning</a>
                                 </div>
                             `;
                         } else {
@@ -833,7 +846,7 @@
                                 <span class="course-category">${escapeHtml(course.category || 'Course')}</span>
                                 ${course.progress > 0 ? 
                                     `<span class="course-progress-badge">${course.progress}%</span>` : 
-                                    `<span class="course-progress-badge">New</span>`
+                                    `<span class="course-progress-badge">New</span>` 
                                 }
                             </div>
                             <div class="course-content">
@@ -894,7 +907,7 @@
         
         // Open course function
         function openCourse(courseId) {
-            window.location.href = `course-player.html?id=${courseId}`;
+            window.location.href = `/course-player?id=${courseId}`;
         }
         
         // Escape HTML
@@ -953,7 +966,7 @@
                     if (confirm('Are you sure you want to logout?')) {
                         localStorage.removeItem('lms_user');
                         localStorage.removeItem('access_token');
-                        window.location.href = 'login.html';
+                        window.location.href = '/login';
                     }
                 });
             }

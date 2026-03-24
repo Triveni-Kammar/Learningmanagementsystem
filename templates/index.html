@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCanvas - Master Your Skills</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--background); color: var(--text-main); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-md); }
+        .navbar { background: var(--surface); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--text-main); }
+        .logo span { color: var(--primary); }
+        .nav-links { display: flex; gap: var(--space-md); align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: var(--radius-md); text-decoration: none; font-weight: 500; transition: background 0.2s; display: inline-block; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: transparent; border: 2px solid white; color: white; padding: 0.8rem 1.5rem; border-radius: var(--radius-md); text-decoration: none; font-weight: 500; transition: all 0.3s ease; display: inline-block; }
+        .btn-secondary:hover { background: white; color: var(--dark); }
+        .hero { padding: var(--space-xl) 0; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; min-height: 600px; display: flex; align-items: center; position: relative; }
+        .hero-card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 3rem; max-width: 650px; border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .hero h1 { font-family: 'Outfit', sans-serif; font-size: 3.5rem; margin-bottom: 1rem; color: #ffffff; font-weight: 800; line-height: 1.1; }
+        .hero p { font-size: 1.25rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 2rem; line-height: 1.6; font-weight: 400; }
+        .stats-section { padding: 60px 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+        .stat-number { font-size: 2.8rem; font-weight: 800; margin-bottom: 8px; font-family: 'Outfit', sans-serif; }
+        .footer { background: #1e293b; color: white; padding: 60px 0 30px; }
+        @media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .hero h1 { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="{{ url_for('home') }}" class="logo"><span>Code</span>Canvas</a>
+            <div class="nav-links" id="main-nav">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('courses') }}">Courses</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                <a href="{{ url_for('ai_assistant') }}" style="background: linear-gradient(135deg, #10a37f, #0d8c6c); color: white; border: none; box-shadow: 0 4px 12px rgba(16, 163, 127, 0.1); padding: 8px 16px; border-radius: 6px;">🤖 AI Assistant</a>
+            </div>
+            <div class="nav-links" id="auth-links">
+                {% if 'user' in session %}
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('signup') }}" class="btn-primary">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-card">
+                    <h1>Code Your Future.</h1>
+                    <p>Master the most in-demand tech skills. Join millions of learners building real projects with world-class industry experts.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                        <a href="{{ url_for('courses') }}" class="btn-primary">Explore Courses</a>
+                        <a href="/signup" class="btn-secondary">Join for Free</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">15M+</div>
+                        <div class="stat-label">Learners</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2,500+</div>
+                        <div class="stat-label">Courses</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">180+</div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">87%</div>
+                        <div class="stat-label">Career Growth</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div style="text-align: center; padding: 2rem 0;">
+                <p>&copy; 2026 CodeCanvas. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Logout function
+        function logout() {
+            localStorage.removeItem('lms_user');
+            localStorage.removeItem('access_token');
+            window.location.href = "{{ url_for('logout') }}";
+        }
+    </script>
+</body>
+</html>

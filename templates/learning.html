@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Learning Center - CodeCanvas</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
     <style>
         body {
             height: 100vh;
@@ -117,7 +117,7 @@
 <body>
     <nav class="navbar" style="padding: 0.5rem 0;">
         <div class="container nav-container" style="max-width: 100%;">
-            <a href="dashboard.html" class="logo" style="font-size: 1.25rem;">
+            <a href="{{ url_for('dashboard') }}" class="logo" style="font-size: 1.25rem;">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m7 7l-7-7 7-7"/></svg>
                 Back to Dashboard
             </a>
@@ -162,8 +162,8 @@
         </aside>
     </div>
 
-    <script src="js/api.js"></script>
-    <script src="js/data.js"></script>
-    <script src="js/learning.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/learning.js"></script>
 </body>
 </html>

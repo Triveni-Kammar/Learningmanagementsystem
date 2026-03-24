@@ -23,7 +23,7 @@ class ApiService {
                 if (response.status === 401) {
                     localStorage.removeItem('access_token');
                     localStorage.removeItem('lms_user');
-                    window.location.href = '/pages/login.html';
+                    window.location.href = '/login';
                 }
                 const error = await response.json();
                 throw new Error(error.detail || 'Request failed');

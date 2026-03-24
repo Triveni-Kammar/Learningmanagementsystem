@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign up with email · CodeCanvas</title>
     <!-- keeping your style.css reference, but we embed full layout with side image -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         * {
             margin: 0;
@@ -346,20 +346,39 @@
 
         /* optional spacer */
         .mt-1 { margin-top: 0.25rem; }
+        
+        /* navbar button styling */
+        .nav-links .btn-primary {
+            background: #4361ee;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+            display: inline-block;
+        }
+        .nav-links .btn-primary:hover {
+            background: #3651de;
+        }
     </style>
 </head>
 <body>
+    <!-- navbar with conditional navigation buttons -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo"><span>Code</span>Canvas</a>
-            <div class="nav-links" id="main-nav">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="courses.html">Courses</a>
-                <a href="contact.html">Contact</a>
-            </div>
-            <div class="nav-links">
-                <a href="login.html" class="nav-link"> Login</a>
+            <a href="/" class="logo"><span>Code</span>Canvas</a>
+            
+            <div class="nav-links" id="auth-links">
+                {% if 'user' in session %}
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('signup') }}" class="btn-primary">Sign Up</a>
+                {% endif %}
             </div>
         </div>
     </nav>
@@ -399,26 +418,33 @@
                     <p class="greeting">Join the community of developers</p>
                 </div>
                 
-                <div id="global-alert" class="global-alert"></div>
+                <div id="global-alert" class="global-alert">
+                    {% if error %}
+                    <div class="error" style="color:#d93025; background:#fce8e6; padding:12px; border-radius:40px; text-align:center; font-weight:500;">❌ {{ error }}</div>
+                    {% endif %}
+                    {% if success %}
+                    <div class="success" style="color:#1e8e3e; background:#e6f4ea; padding:12px; border-radius:40px; text-align:center; font-weight:500;">✅ {{ success }}</div>
+                    {% endif %}
+                </div>
 
-                <form id="signup-form">
+                <form id="signup-form" method="POST" action="{{ url_for('signup') }}">
                     <div class="form-group">
                         <label class="form-label" for="name">Full name</label>
-                        <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="email">Email</label>
-                        <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required>
                     </div>
 
                     <!-- Password fields -->
                     <div class="form-group">
                         <label class="form-label" for="password">Password</label>
-                        <input type="password" id="password" class="form-control" placeholder="Create a password" required minlength="6">
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required minlength="6">
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="confirmPassword">Confirm Password</label>
-                        <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required minlength="6">
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Confirm your password" required minlength="6">
                     </div>
 
                     <!-- Special offers checkbox -->
@@ -446,119 +472,51 @@
 
                 <!-- login link -->
                 <div class="login-redirect">
-                    Already have an account? <a href="login.html">Log in</a>
+                    Already have an account? <a href="{{ url_for('login') }}">Log in</a>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- scripts -->
-    <script src="js/api.js"></script>
-    <script src="js/auth.js"></script>
+    
+    
     <script>
-        (function() {
-            document.addEventListener('DOMContentLoaded', () => {
-                const form = document.getElementById('signup-form');
-                const alertDiv = document.getElementById('global-alert');
+        // Simple form validation before submission
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('signup-form');
+            const alertDiv = document.getElementById('global-alert');
 
-                form.addEventListener('submit', async (e) => {
+            // (Server-side Jinja block migrated to HTML DOM directly)
+
+            form.addEventListener('submit', (e) => {
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                const confirm = document.getElementById('confirmPassword').value;
+
+                if (!name || !email || !password) {
                     e.preventDefault();
+                    alertDiv.innerHTML = '<div class="error">⚠️ Please fill all fields.</div>';
+                    return false;
+                }
 
-                    const name = document.getElementById('name').value.trim();
-                    const email = document.getElementById('email').value.trim();
-                    const password = document.getElementById('password').value;
-                    const confirm = document.getElementById('confirmPassword').value;
-                    const btn = document.getElementById('continue-btn');
-
-                    if (!name || !email || !password) {
-                        alertDiv.innerHTML = '<div class="error">⚠️ Please fill all fields.</div>';
-                        return;
-                    }
-
-                    // Validate passwords
-                    if (password !== confirm) {
-                        alertDiv.innerHTML = '<div class="error">❌ Passwords do not match.</div>';
-                        return;
-                    }
-                    if (password.length < 6) {
-                        alertDiv.innerHTML = '<div class="error">❌ Password must be at least 6 characters.</div>';
-                        return;
-                    }
-
-                    const wantsOffers = document.getElementById('specialOffers').checked;
-                    console.log('Offers opt-in:', wantsOffers);
-
-                    try {
-                        btn.disabled = true;
-                        btn.textContent = 'Creating Account...';
-
-                        const userData = { email, password, name };
-                        const res = await AuthService.register(userData);
-
-                        alertDiv.innerHTML = '<div class="success">✅ Account created! Redirecting to login...</div>';
-                        setTimeout(() => window.location.href = 'login.html', 1500);
-                    } catch (err) {
-                        if (err.message.includes('fetch') || err.message.includes('Failed') || err.message.includes('network')) {
-                            console.log("Mocking successful registration due to backend error.");
-                            alertDiv.innerHTML = '<div class="success">✅ Account created! Redirecting to login...</div>';
-                            setTimeout(() => window.location.href = 'login.html', 1500);
-                        } else {
-                            btn.disabled = false;
-                            btn.textContent = 'Continue';
-                            alertDiv.innerHTML = `<div class="error">❌ ${err.message || 'Registration failed.'}</div>`;
-                        }
-                    }
-                });
-
-                // Google Sign-In
-                document.getElementById('google-signup').addEventListener('click', (e) => {
+                if (password !== confirm) {
                     e.preventDefault();
-                    
-                    // Show loading state
-                    const btn = e.target;
-                    const originalText = btn.textContent;
-                    btn.textContent = 'Connecting...';
-                    btn.disabled = true;
-                    
-                    // Simulate OAuth redirect (in production, this would redirect to your OAuth provider)
-                    setTimeout(() => {
-                        // For demo purposes, we'll simulate a successful Google sign-in
-                        alertDiv.innerHTML = '<div class="success">✅ Google sign-in successful! Redirecting...</div>';
-                        
-                        // In a real implementation, you would redirect to your Google OAuth endpoint
-                        // window.location.href = '/auth/google';
-                        
-                        setTimeout(() => {
-                            window.location.href = 'dashboard.html'; // Redirect to dashboard after successful sign-in
-                        }, 1500);
-                    }, 1000);
-                });
+                    alertDiv.innerHTML = '<div class="error">❌ Passwords do not match.</div>';
+                    return false;
+                }
 
-                // GitHub Sign-In
-                document.getElementById('github-signup').addEventListener('click', (e) => {
+                if (password.length < 6) {
                     e.preventDefault();
-                    
-                    // Show loading state
-                    const btn = e.target;
-                    const originalText = btn.textContent;
-                    btn.textContent = 'Connecting...';
-                    btn.disabled = true;
-                    
-                    // Simulate OAuth redirect (in production, this would redirect to your OAuth provider)
-                    setTimeout(() => {
-                        // For demo purposes, we'll simulate a successful GitHub sign-in
-                        alertDiv.innerHTML = '<div class="success">✅ GitHub sign-in successful! Redirecting...</div>';
-                        
-                        // In a real implementation, you would redirect to your GitHub OAuth endpoint
-                        // window.location.href = '/auth/github';
-                        
-                        setTimeout(() => {
-                            window.location.href = 'dashboard.html'; // Redirect to dashboard after successful sign-in
-                        }, 1500);
-                    }, 1000);
-                });
+                    alertDiv.innerHTML = '<div class="error">❌ Password must be at least 6 characters.</div>';
+                    return false;
+                }
+
+                // Let the form submit normally to Flask backend
+                return true;
             });
-        })();
+        });
     </script>
 </body>
 </html>

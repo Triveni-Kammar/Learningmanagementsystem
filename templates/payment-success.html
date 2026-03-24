@@ -294,10 +294,10 @@
 <body>
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo"><span>Code</span>Canvas</a>
+            <a href="{{ url_for('home') }}" class="logo"><span>Code</span>Canvas</a>
             <div class="nav-links">
-                <a href="courses.html"><i class="fas fa-book"></i> Courses</a>
-                <a href="my-courses.html"><i class="fas fa-user-graduate"></i> My Courses</a>
+                <a href="{{ url_for('courses') }}"><i class="fas fa-book"></i> Courses</a>
+                <a href="{{ url_for('mycourses') }}"><i class="fas fa-user-graduate"></i> My Courses</a>
             </div>
         </div>
     </nav>
@@ -324,11 +324,11 @@
             </div>
 
             <div class="action-buttons">
-                <a href="my-courses.html" class="btn-primary" id="goToCoursesBtn">
+                <a href="{{ url_for('mycourses') }}" class="btn-primary" id="goToCoursesBtn">
                     <i class="fas fa-chalkboard-user"></i>
                     Go to My Courses
                 </a>
-                <a href="courses.html" class="btn-secondary">
+                <a href="{{ url_for('courses') }}" class="btn-secondary">
                     <i class="fas fa-book-open"></i>
                     Browse More Courses
                 </a>
@@ -512,12 +512,12 @@
             
             document.getElementById('orderSummaryContent').innerHTML = orderSummaryHtml;
             
-            // Clear the cart from localStorage after successful save
+            // Clear cart from localStorage after successful save
             localStorage.removeItem('cart');
             
-            // Keep sessionStorage data for a bit longer for the next page
+            // Keep sessionStorage data for a bit longer for next page
             setTimeout(() => {
-                // Don't clear immediately, let the next page read it
+                // Don't clear immediately, let next page read it
                 console.log('Cart data preserved in sessionStorage for my-courses page');
             }, 5000);
         }
@@ -578,7 +578,7 @@
             console.log('SessionStorage contents:', sessionStorage);
             console.log('LocalStorage contents:', localStorage);
             
-            // Display order summary (this will also save the courses)
+            // Display order summary (this will also save courses)
             displayOrderSummary();
             
             // Create confetti effect

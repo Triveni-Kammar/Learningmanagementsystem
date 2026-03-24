@@ -975,18 +975,24 @@
 
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="index.html" class="logo"><span>Code</span>Canvas</a>
+            <a href="{{ url_for('home') }}" class="logo"><span>Code</span>Canvas</a>
             <div class="nav-links" style="margin-right: auto;">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="courses.html">Courses</a>
-                <a href="contact.html">Contact</a>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('courses') }}" class="active">Courses</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                <a href="{{ url_for('ai_assistant') }}" style="background: linear-gradient(135deg, #10a37f, #0d8c6c); color: white; border: none; box-shadow: 0 4px 12px rgba(16, 163, 127, 0.1); padding: 8px 16px; border-radius: 6px;">🤖 AI Assistant</a>
             </div>
             <div style="display: flex; align-items: center; gap: 20px;">
                 <div class="nav-links" id="auth-links">
-                    <a href="login.html">Login</a>
-                    <a href="signup.html">Sign Up</a>
-                </div>
+                {% if 'user' in session %}
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('signup') }}" class="btn-primary">Sign Up</a>
+                {% endif %}
+            </div>
                 <div class="cart-icon" onclick="openCartSidebar()">
                     <i class="fas fa-shopping-cart"></i> Cart <span id="cartCount">0</span>
                 </div>
@@ -1093,7 +1099,7 @@
         }
 
         function goToCheckout() {
-            window.location.href = 'checkout.html';
+            window.location.href = '/checkout';
         }
 
         // Modal functions
@@ -1223,10 +1229,10 @@
         function enrollCourse(courseId) {
             const course = courses.find(c => c.id === courseId);
             if (course) {
-                // Store the selected course in sessionStorage for the detail page
+                // Store selected course in sessionStorage for the detail page
                 sessionStorage.setItem('selectedCourse', JSON.stringify(course));
                 // Redirect to course detail page
-                window.location.href = `course-detail.html?id=${courseId}`;
+                window.location.href = `/course-detail?id=${courseId}`;
             }
         }
 
@@ -1282,7 +1288,7 @@
             { title: "DSA with C++", videoId: "AT14lCXuMKI", playlistId: "PLdo5W4Nhv31bbKJzrsKfMpo_grxuLl8LU", category: "DSA", rating: 4.8, students: 67800, price: 69.99 },
             { title: "DSA with Java", videoId: "VTLCoHnyACE", playlistId: "PLfqMhTWNBTe137I_EPQd34TsgV6IO55pt", category: "DSA", rating: 4.8, students: 58900, price: 69.99 },
             { title: "Algorithms Course", videoId: "xwI5OBEnsZU", category: "DSA", rating: 4.7, students: 33400, price: 59.99 },
-            { title: "Data Structures Course", videoId: "mGJusQ7iBwc", category: "DSA", rating: 4.8, students: 44500, price: 64.99 },
+            { title: "Data Structures Course", videoId: "mGJusQ7Ibwc", category: "DSA", rating: 4.8, students: 44500, price: 64.99 },
             { title: "Advanced DSA", videoId: "8hly31xKli0", category: "DSA", rating: 4.8, students: 28900, price: 74.99 },
             { title: "DSA for Interviews", videoId: "6iCHf7OZn6c", playlistId: "PL6Zs6LgrJj3tDXv8a_elC6eT_4R5gfX4d", category: "DSA", rating: 4.9, students: 56700, price: 69.99 },
             { title: "Algorithm Analysis", videoId: "VCePvdTel64", category: "DSA", rating: 4.6, students: 17800, price: 49.99 },
@@ -1304,7 +1310,7 @@
                 ratingCount: ratingCount,
                 thumbnail: thumbnail,
                 price: c.price,
-                watchUrl: c.playlistId ? `https://www.youtube.com/playlist?list=${c.playlistId}` : `https://www.youtube.com/watch?v=${c.videoId}`
+                watchUrl: c.playlistId ? `https://www.youtube.com/playlist?list=${c.playlistId}` : `https://www.youtube.com/watch?v=${c.videoId}` 
             };
         });
 
@@ -1314,15 +1320,11 @@
         }
 
         function addToCart(courseId) {
-            let user = null;
-            try {
-                const userStr = localStorage.getItem('lms_user');
-                if (userStr && userStr !== 'undefined') user = JSON.parse(userStr);
-            } catch(e) {}
+            let user = {% if 'user' in session %}true{% else %}false{% endif %};
 
             if (!user) {
                 alert("Please log in to add courses to cart");
-                window.location.href = 'login.html';
+                window.location.href = '/login';
                 return;
             }
 
@@ -1436,15 +1438,7 @@
         updateCartCount();
 
         // auth links
-        try {
-            const user = JSON.parse(localStorage.getItem('lms_user') || 'null');
-            if (user && user.email) {
-                document.getElementById('auth-links').innerHTML = `
-                    <a href="dashboard.html">Dashboard</a>
-                    <a href="#" onclick="localStorage.removeItem('lms_user'); window.location.reload();">Logout</a>
-                `;
-            }
-        } catch(e) {}
+        
 
         // Click outside to close sidebar
         document.getElementById('cartOverlay').addEventListener('click', closeCartSidebar);

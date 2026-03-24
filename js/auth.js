@@ -95,7 +95,7 @@ class AuthService {
         localStorage.removeItem('lms_user');
         localStorage.removeItem('cart');
         localStorage.removeItem('checkout_cart');
-        window.location.href = 'index.html';
+        window.location.href = '/';
     }
     
     // Get current user
@@ -125,20 +125,20 @@ class AuthService {
         console.log('Redirecting user with role:', user.role);
         
         if (!user) {
-            window.location.href = 'login.html';
+            window.location.href = '/login';
             return;
         }
         
         // Redirect based on role
         switch(user.role) {
             case 'admin':
-                window.location.href = 'admin.html';
+                window.location.href = '/admin';
                 break;
             case 'instructor':
-                window.location.href = 'instructor-dashboard.html';
+                window.location.href = '/instructor-dashboard';
                 break;
             default:
-                window.location.href = 'courses.html';
+                window.location.href = '/courses';
         }
     }
     
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const user = AuthService.getCurrentUser();
         if (!user) {
             console.log('Protected page - redirecting to login');
-            window.location.href = 'login.html';
+            window.location.href = '/login';
         }
     }
 });
@@ -204,16 +204,16 @@ function updateNavigation() {
         }
         
         authLinks.innerHTML = `
-            <a href="courses.html">Courses</a>
+            <a href="/courses">Courses</a>
             <a href="${dashboardLink}">${dashboardText}</a>
             <a href="#" onclick="AuthService.logout(); return false;">Logout (${user.name || user.username})</a>
         `;
     } else {
         // User is not logged in - show login and signup
         authLinks.innerHTML = `
-            <a href="courses.html">Courses</a>
-            <a href="login.html">Login</a>
-            <a href="signup.html" class="btn btn-primary" style="padding: 8px 16px; border-radius: var(--radius-sm);">Sign Up</a>
+            <a href="/courses">Courses</a>
+            <a href="/login">Login</a>
+            <a href="/signup" class="btn btn-primary" style="padding: 8px 16px; border-radius: var(--radius-sm);">Sign Up</a>
         `;
     }
 }

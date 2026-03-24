@@ -553,25 +553,25 @@
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a href="index.html" class="logo">Code<span>Canvas</span></a>
+                <a href="/" class="logo">Code<span>Canvas</span></a>
             </div>
             
             <nav class="sidebar-nav">
                 <ul>
                     <li>
-                        <a href="dashboard.html">
+                        <a href="{{ url_for('dashboard') }}">
                             <i class="fas fa-home"></i>
                             <span>Dashboard</span>
                         </a>
                     </li>
                     <li>
-                        <a href="my-courses.html">
+                        <a href="{{ url_for('mycourses') }}">
                             <i class="fas fa-book-open"></i>
                             <span>My Courses</span>
                         </a>
                     </li>
                     <li>
-                        <a href="certificates.html">
+                        <a href="{{ url_for('certificates') }}">
                             <i class="fas fa-certificate"></i>
                             <span>Certificates</span>
                         </a>
@@ -581,7 +581,7 @@
                 
                 <ul class="sidebar-bottom">
                     <li class="active">
-                        <a href="settings.html">
+                        <a href="{{ url_for('settings') }}">
                             <i class="fas fa-cog"></i>
                             <span>Settings</span>
                         </a>
@@ -597,9 +597,9 @@
             
             <div class="sidebar-footer">
                 <div class="user-mini">
-                    <div class="user-avatar-small" id="sidebarAvatar">JD</div>
+                    <div class="user-avatar-small" id="sidebarAvatar">{{ session.get("user_name", "U")[0]|upper }}</div>
                     <div class="user-info">
-                        <div class="user-name" id="sidebarName">John Doe</div>
+                        <div class="user-name" id="sidebarName">{{ session.get("user_name", "Student") }}</div>
                         <div class="user-role">Student</div>
                     </div>
                 </div>
@@ -627,7 +627,7 @@
                         <span class="notification-dot"></span>
                     </div>
                     
-                    <div class="user-avatar" id="headerAvatar">JD</div>
+                    <div class="user-avatar" id="headerAvatar">{{ session.get("user_name", "U")[0]|upper }}</div>
                 </div>
             </header>
 
@@ -659,12 +659,12 @@
 
                         <div class="form-group">
                             <label class="form-label">Full Name</label>
-                            <input type="text" class="form-control" id="profileName" value="John Doe">
+                            <input type="text" class="form-control" id="profileName" value="{{ session.get("user_name", "Student") }}">
                         </div>
 
                         <div class="form-group">
                             <label class="form-label">Email Address</label>
-                            <input type="email" class="form-control" id="profileEmail" value="john.doe@example.com">
+                            <input type="email" class="form-control" id="profileEmail" value="{{ session.get("user_email", "student@example.com") }}">
                         </div>
 
                         <div class="form-row">
@@ -823,7 +823,7 @@
                         <div style="margin-top: 32px;">
                             <h4 style="margin-bottom: 16px;">Danger Zone</h4>
                             <div class="settings-card" style="border-color: #ef4444;">
-                                <p style="margin-bottom: 16px;">Cancel your subscription and delete all data</p>
+                                <p style="margin-bottom: 16px;">Cancel your subscription and delete All data</p>
                                 <button class="btn-danger">Cancel Subscription</button>
                             </div>
                         </div>
@@ -836,16 +836,26 @@
     <script>
         // Load user data
         function loadUserData() {
-            const user = JSON.parse(localStorage.getItem('lms_user')) || {
-                name: 'John Doe',
-                email: 'john.doe@example.com',
-                avatar: 'JD'
+            {% if "user" in session %}
+            const user = {
+                name: '{{ session.get("user_name", "Student") }}',
+                email: '{{ session.get("user_email", "") }}',
+                avatar: '{{ session.get("user_name", "St")[0]|upper }}'
             };
+            {% else %}
+            const user = {
+                name: 'Student User',
+                email: 'student@codecanvas.com',
+                avatar: 'SU'
+            };
+            {% endif %}
+
+            const avatarText = user.avatar || user.name.split(' ').map(n => n[0]).join('').toUpperCase();
 
             document.getElementById('sidebarName').textContent = user.name;
-            document.getElementById('sidebarAvatar').textContent = user.avatar;
-            document.getElementById('headerAvatar').textContent = user.avatar;
-            document.getElementById('profileAvatar').textContent = user.avatar;
+            document.getElementById('sidebarAvatar').textContent = avatarText;
+            document.getElementById('headerAvatar').textContent = avatarText;
+            document.getElementById('profileAvatar').textContent = avatarText;
             document.getElementById('profileName').value = user.name;
             document.getElementById('profileEmail').value = user.email;
         }
@@ -879,7 +889,7 @@
             if (confirm('Are you sure you want to logout?')) {
                 localStorage.removeItem('lms_user');
                 localStorage.removeItem('access_token');
-                window.location.href = 'login.html';
+                window.location.href = '/login';
             }
         });
 

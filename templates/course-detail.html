@@ -555,17 +555,17 @@
 
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="index.html" class="logo"><span>Code</span>Canvas</a>
+            <a href="/" class="logo"><span>Code</span>Canvas</a>
             <div class="nav-links" style="margin-right: auto; margin-left: 2rem;">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="courses.html">Courses</a>
-                <a href="contact.html">Contact</a>
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="{{ url_for('courses') }}">Courses</a>
+                <a href="/contact">Contact</a>
             </div>
             <div style="display: flex; align-items: center;">
                 <div class="nav-links" id="auth-links">
-                    <a href="login.html">Login</a>
-                    <a href="signup.html">Sign Up</a>
+                    <a href="/login">Login</a>
+                    <a href="/signup">Sign Up</a>
                 </div>
                 <div class="cart-icon" onclick="openCartSidebar()">
                     🛒 Cart <span id="cartCount">0</span>
@@ -614,7 +614,7 @@
                 duration: "45 hours"
             },
             { 
-                id: 3,
+                id:3,
                 title: "Complete Web Development Course", 
                 videoId: "RwPhhU7RSSs",
                 category: "Web Development", 
@@ -724,7 +724,7 @@
             { 
                 id: 11,
                 title: "Data Science Full Course", 
-                videoId: "xPh5ihBWang",
+                videoId: "xPh5ihBWang", 
                 category: "Data Science", 
                 rating: 4.8, 
                 students: 45100, 
@@ -737,7 +737,7 @@
             { 
                 id: 12,
                 title: "Data Science for Beginners", 
-                videoId: "aGu0fbkHhek",
+                videoId: "aGu0fbkHhek", 
                 category: "Data Science", 
                 rating: 4.7, 
                 students: 28900, 
@@ -750,7 +750,7 @@
             { 
                 id: 13,
                 title: "Complete Data Science Course", 
-                videoId: "ua-CiDNNj30",
+                videoId: "ua-CiDNNj30", 
                 category: "Data Science", 
                 rating: 4.9, 
                 students: 56700, 
@@ -763,7 +763,7 @@
             { 
                 id: 14,
                 title: "Data Science with Python", 
-                videoId: "3O-uRFt9zeI",
+                videoId: "3O-uRFt9zeI", 
                 category: "Data Science", 
                 rating: 4.8, 
                 students: 33400, 
@@ -776,7 +776,7 @@
             { 
                 id: 15,
                 title: "Data Science Bootcamp", 
-                videoId: "sWhqqiJuypA",
+                videoId: "sWhqqiJuypA", 
                 category: "Data Science", 
                 rating: 4.7, 
                 students: 22300, 
@@ -789,12 +789,12 @@
             { 
                 id: 16,
                 title: "Data Science Fundamentals", 
-                videoId: "IkruZmHIPUM",
+                videoId: "IkruZmHIPUM", 
                 category: "Data Science", 
                 rating: 4.6, 
                 students: 18900, 
                 price: 49.99,
-                description: "Learn the fundamentals of data science and analytics.",
+                description: "Learn fundamentals of data science and analytics.",
                 instructor: "Simplilearn",
                 level: "Beginner",
                 duration: "20 hours"
@@ -802,7 +802,7 @@
             { 
                 id: 17,
                 title: "Advanced Data Science", 
-                videoId: "yoy-2kwzKd0",
+                videoId: "yoy-2kwzKd0", 
                 category: "Data Science", 
                 rating: 4.8, 
                 students: 27800, 
@@ -817,7 +817,7 @@
             { 
                 id: 18,
                 title: "Flutter Complete Course", 
-                videoId: "jtK3RYjEH2I",
+                videoId: "jtK3RYjEH2I", 
                 category: "Mobile Development", 
                 rating: 4.8, 
                 students: 34500, 
@@ -830,7 +830,7 @@
             { 
                 id: 19,
                 title: "Android Development Course", 
-                videoId: "yye7rSsiV6k",
+                videoId: "yye7rSsiV6k", 
                 category: "Mobile Development", 
                 rating: 4.7, 
                 students: 41200, 
@@ -857,7 +857,7 @@
             { 
                 id: 21,
                 title: "React Native Course", 
-                videoId: "u64gyCdqawU",
+                videoId: "u64gyCdqawU", 
                 category: "Mobile Development", 
                 rating: 4.9, 
                 students: 37800, 
@@ -870,7 +870,7 @@
             { 
                 id: 22,
                 title: "Mobile App Development", 
-                videoId: "fis26HvvDII",
+                videoId: "fis26HvvDII", 
                 category: "Mobile Development", 
                 rating: 4.7, 
                 students: 25600, 
@@ -883,7 +883,7 @@
             { 
                 id: 23,
                 title: "Kotlin for Android", 
-                videoId: "NMOdEHyMXBo",
+                videoId: "NMOdEHyMXBo", 
                 category: "Mobile Development", 
                 rating: 4.6, 
                 students: 19800, 
@@ -896,7 +896,7 @@
             { 
                 id: 24,
                 title: "Swift Programming", 
-                videoId: "dRa54WyIeE4",
+                videoId: "dRa54WyIeE4", 
                 category: "Mobile Development", 
                 rating: 4.7, 
                 students: 22300, 
@@ -909,7 +909,7 @@
             { 
                 id: 25,
                 title: "Cross Platform Development", 
-                videoId: "BBWyXo-3JGQ",
+                videoId: "BBWyXo-3JGQ", 
                 category: "Mobile Development", 
                 rating: 4.8, 
                 students: 26700, 
@@ -922,7 +922,7 @@
             { 
                 id: 26,
                 title: "Mobile UI/UX Design", 
-                videoId: "lFguWR9uMD0",
+                videoId: "lFguWR9uMD0", 
                 category: "Mobile Development", 
                 rating: 4.5, 
                 students: 14500, 
@@ -951,7 +951,7 @@
             { 
                 id: 28,
                 title: "Machine Learning for Beginners", 
-                videoId: "LvC68w9JS4Y",
+                videoId: "LvC68w9JS4Y", 
                 category: "AI", 
                 rating: 4.8, 
                 students: 45600, 
@@ -978,7 +978,7 @@
             { 
                 id: 30,
                 title: "AI for Everyone", 
-                videoId: "KpiSRshpIy0",
+                videoId: "KpiSRshpIy0", 
                 category: "AI", 
                 rating: 4.7, 
                 students: 56700, 
@@ -991,7 +991,7 @@
             { 
                 id: 31,
                 title: "Complete AI Course", 
-                videoId: "1Qm_RgejEHg",
+                videoId: "1Qm_RgejEHg", 
                 category: "AI", 
                 rating: 4.9, 
                 students: 62300, 
@@ -1004,7 +1004,7 @@
             { 
                 id: 32,
                 title: "Machine Learning A-Z", 
-                videoId: "Mo9nBd1Qqyg",
+                videoId: "Mo9nBd1Qqyg", 
                 category: "AI", 
                 rating: 4.8, 
                 students: 44500, 
@@ -1017,7 +1017,7 @@
             { 
                 id: 33,
                 title: "AI & ML Full Course 2026", 
-                videoId: "hhGPiDrUe1c",
+                videoId: "hhGPiDrUe1c", 
                 category: "AI", 
                 rating: 4.9, 
                 students: 81500, 
@@ -1030,7 +1030,7 @@
             { 
                 id: 34,
                 title: "Neural Networks Course", 
-                videoId: "ie4oGI85SAE",
+                videoId: "ie4oGI85SAE", 
                 category: "AI", 
                 rating: 4.7, 
                 students: 26700, 
@@ -1043,7 +1043,7 @@
             { 
                 id: 35,
                 title: "Python for AI & ML", 
-                videoId: "EHBNe31y65s",
+                videoId: "EHBNe31y65s", 
                 category: "AI", 
                 rating: 4.8, 
                 students: 37800, 
@@ -1056,7 +1056,7 @@
             { 
                 id: 36,
                 title: "TensorFlow Course", 
-                videoId: "GwIo3gDZCVQ",
+                videoId: "GwIo3gDZCVQ", 
                 category: "AI", 
                 rating: 4.7, 
                 students: 22300, 
@@ -1069,7 +1069,7 @@
             { 
                 id: 37,
                 title: "AI Programming", 
-                videoId: "yiXAmkimZRQ",
+                videoId: "yiXAmkimZRQ", 
                 category: "AI", 
                 rating: 4.6, 
                 students: 18900, 
@@ -1084,7 +1084,7 @@
             { 
                 id: 38,
                 title: "Complete DSA Course", 
-                videoId: "BBpAmxU_NQo",
+                videoId: "BBpAmxU_NQo", 
                 category: "DSA", 
                 rating: 4.9, 
                 students: 92300, 
@@ -1139,7 +1139,7 @@
             { 
                 id: 42,
                 title: "Algorithms Course", 
-                videoId: "xwI5OBEnsZU",
+                videoId: "xwI5OBEnsZU", 
                 category: "DSA", 
                 rating: 4.7, 
                 students: 33400, 
@@ -1152,7 +1152,7 @@
             { 
                 id: 43,
                 title: "Data Structures Course", 
-                videoId: "mGJusQ7iBwc",
+                videoId: "mGJusQ7iBwc", 
                 category: "DSA", 
                 rating: 4.8, 
                 students: 44500, 
@@ -1165,7 +1165,7 @@
             { 
                 id: 44,
                 title: "Advanced DSA", 
-                videoId: "8hly31xKli0",
+                videoId: "8hly31xKli0", 
                 category: "DSA", 
                 rating: 4.8, 
                 students: 28900, 
@@ -1192,7 +1192,7 @@
             { 
                 id: 46,
                 title: "Algorithm Analysis", 
-                videoId: "VCePvdTel64",
+                videoId: "VCePvdTel64", 
                 category: "DSA", 
                 rating: 4.6, 
                 students: 17800, 
@@ -1205,7 +1205,7 @@
             { 
                 id: 47,
                 title: "Competitive Programming DSA", 
-                videoId: "cOSTc6qBRQw",
+                videoId: "cOSTc6qBRQw", 
                 category: "DSA", 
                 rating: 4.7, 
                 students: 23400, 
@@ -1232,7 +1232,7 @@
             { 
                 id: 49,
                 title: "DSA Complete Guide", 
-                videoId: "f9Aje_cN_CY",
+                videoId: "f9Aje_cN_CY", 
                 category: "DSA", 
                 rating: 4.8, 
                 students: 41200, 
@@ -1416,10 +1416,10 @@
         }
 
         function addToCart(courseId) {
-            const user = localStorage.getItem('lms_user');
+            const user = {% if "user" in session %}true{% else %}false{% endif %};
             if (!user) {
                 alert("Please log in to add courses to cart");
-                window.location.href = 'login.html';
+                window.location.href = '/login';
                 return;
             }
 
@@ -1466,7 +1466,7 @@
         }
 
         function goToCheckout() {
-            window.location.href = 'checkout.html';
+            window.location.href = '/checkout';
         }
 
         // Load course details
@@ -1483,7 +1483,7 @@
                         <i class="fas fa-exclamation-circle" style="font-size: 3rem; margin-bottom: 20px;"></i>
                         <h2>Course not found</h2>
                         <p>The course you're looking for doesn't exist.</p>
-                        <a href="courses.html" class="btn btn-primary" style="display: inline-block; width: auto; margin-top: 20px;">Browse Courses</a>
+                        <a href="{{ url_for('courses') }}" class="btn btn-primary" style="display: inline-block; width: auto; margin-top: 20px;">Browse Courses</a>
                     </div>
                 `;
                 return;
@@ -1524,14 +1524,7 @@
             let totalLessons = 0;
             sections.forEach(s => totalLessons += s.lessons.length);
 
-            // Check if user is logged in
-            const user = localStorage.getItem('lms_user');
-            if (user) {
-                document.getElementById('auth-links').innerHTML = `
-                    <a href="dashboard.html">Dashboard</a>
-                    <a href="#" onclick="logout()">Logout</a>
-                `;
-            }
+            
 
             // Render course details
             document.getElementById('course-content-area').innerHTML = `
@@ -1669,7 +1662,7 @@
         window.logout = function() {
             localStorage.removeItem('lms_user');
             localStorage.removeItem('access_token');
-            window.location.href = 'index.html';
+            window.location.href = '/';
         };
 
         // Initialize cart count

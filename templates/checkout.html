@@ -500,8 +500,8 @@
 <body>
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo"><span>Code</span>Canvas</a>
-            <a href="courses.html" class="back-link">
+            <a href="/" class="logo"><span>Code</span>Canvas</a>
+            <a href="{{ url_for('courses') }}" class="back-link">
                 <i class="fas fa-arrow-left"></i>
                 Continue Shopping
             </a>
@@ -532,7 +532,7 @@
                         <i class="fas fa-shopping-cart"></i>
                         <h2>Your cart is empty</h2>
                         <p>Looks like you haven't added any courses to your cart yet.</p>
-                        <a href="courses.html" class="browse-btn">
+                        <a href="{{ url_for('courses') }}" class="browse-btn">
                             <i class="fas fa-book"></i>
                             Browse Courses
                         </a>
@@ -859,7 +859,7 @@
             setTimeout(() => {
                 showNotification('Payment successful! Redirecting...', 'success');
                 setTimeout(() => {
-                    window.location.href = 'payment-success.html';
+                    window.location.href = '/payment-success';
                 }, 1500);
                 
                 checkoutBtn.innerHTML = originalText;

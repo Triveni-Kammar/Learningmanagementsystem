@@ -757,25 +757,25 @@
         <!-- Sidebar Navigation -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a href="index.html" class="logo">Code<span>Canvas</span></a>
+                <a href="{{ url_for('home') }}" class="logo">Code<span>Canvas</span></a>
             </div>
             
             <nav class="sidebar-nav">
                 <ul>
                     <li class="active">
-                        <a href="dashboard.html">
+                        <a href="{{ url_for('dashboard') }}">
                             <i class="fas fa-home"></i>
                             <span>Dashboard</span>
                         </a>
                     </li>
                     <li>
-                        <a href="my-courses.html">
+                        <a href="{{ url_for('mycourses') }}">
                             <i class="fas fa-book-open"></i>
                             <span>My Courses</span>
                         </a>
                     </li>
                     <li>
-                        <a href="certificates.html">
+                        <a href="{{ url_for('certificates') }}">
                             <i class="fas fa-certificate"></i>
                             <span>Certificates</span>
                         </a>
@@ -785,13 +785,13 @@
                 
                 <ul class="sidebar-bottom">
                     <li>
-                        <a href="settings.html">
+                        <a href="{{ url_for('settings') }}">
                             <i class="fas fa-cog"></i>
                             <span>Settings</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" id="logoutBtn">
+                        <a href="{{ url_for('logout') }}" id="logoutBtn">
                             <i class="fas fa-sign-out-alt"></i>
                             <span>Logout</span>
                         </a>
@@ -855,25 +855,22 @@
         // Check Authentication
         // ========================================
         
-        // Get current user from localStorage
+        // Get current user from Flask Session
         function getCurrentUser() {
-            const userStr = localStorage.getItem('lms_user');
-            if (userStr) {
-                try {
-                    return JSON.parse(userStr);
-                } catch (e) {
-                    console.error('Error parsing user data', e);
-                    return null;
-                }
-            }
-            return null; // No default user - return null if not logged in
+            {% if "user" in session %}
+            return {
+                name: '{{ session.get("user_name", "Student") }}',
+                email: '{{ session.get("user_email", "") }}',
+                avatar: '{{ session.get("user_name", "St")[0]|upper }}'
+            };
+            {% else %}
+            return null;
+            {% endif %}
         }
 
         // Check if user is authenticated
         function isAuthenticated() {
-            const user = getCurrentUser();
-            const token = localStorage.getItem('access_token');
-            return user !== null && token !== null;
+            return {% if "user" in session %}true{% else %}false{% endif %};
         }
 
         // Get enrolled courses from localStorage
@@ -902,8 +899,8 @@
                         <h2>Welcome to CodeCanvas!</h2>
                         <p>Please log in to access your dashboard and track your learning progress.</p>
                         <div class="auth-buttons">
-                            <a href="login.html" class="btn-primary">Log In</a>
-                            <a href="signup.html" class="btn-outline">Sign Up</a>
+                            <a href="{{ url_for('login') }}" class="btn-primary">Log In</a>
+                            <a href="{{ url_for('signup') }}" class="btn-outline">Sign Up</a>
                         </div>
                     </div>
                 `;
@@ -972,7 +969,7 @@
                         </div>
                         
                         <div class="stat-card">
-                            <div class="stat-icon" style="background: #ffe4e6; color: #f43f5e;">
+                            <div class="stat-icon" style="background: #fef3c7; color: #f43f5e;">
                                 <i class="fas fa-certificate"></i>
                             </div>
                             <div class="stat-details">
@@ -990,28 +987,28 @@
                     </div>
                     
                     <div class="quick-actions-grid">
-                        <a href="courses.html" class="quick-action-card">
+                        <a href="{{ url_for('courses') }}" class="quick-action-card">
                             <div class="quick-action-icon">
                                 <i class="fas fa-book-open"></i>
                             </div>
-                            <h3 class="quick-action-title">Browse Courses</h3>
+                            <h3>Explore Courses</h3>
                             <p class="quick-action-description">Explore our catalog and find your next course</p>
                         </a>
                         
-                        <a href="my-courses.html" class="quick-action-card">
+                        <a href="{{ url_for('mycourses') }}" class="quick-action-card">
                             <div class="quick-action-icon">
                                 <i class="fas fa-play-circle"></i>
                             </div>
-                            <h3 class="quick-action-title">Start Learning</h3>
+                            <h3>My Courses</h3>
                             <p class="quick-action-description">Begin your learning journey today</p>
                         </a>
                         
-                        <a href="certificates.html" class="quick-action-card">
+                        <a href="{{ url_for('certificates') }}" class="quick-action-card">
                             <div class="quick-action-icon">
                                 <i class="fas fa-certificate"></i>
                             </div>
-                            <h3 class="quick-action-title">View Certificates</h3>
-                            <p class="quick-action-description">Track your achievements</p>
+                            <h3>Certificates</h3>
+                            <p class="quick-action-description">View your earned certificates</p>
                         </a>
                     </div>
                 </section>
@@ -1103,12 +1100,12 @@
          */
         function handleLogout() {
             if (confirm('Are you sure you want to logout?')) {
-                // Clear any stored user data
+                // Clear localStorage
                 localStorage.removeItem('lms_user');
                 localStorage.removeItem('access_token');
                 
-                // Redirect to login page
-                window.location.href = 'login.html';
+                // Redirect to Flask logout route
+                window.location.href = '{{ url_for("logout") }}';
             }
         }
 
