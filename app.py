@@ -23,13 +23,19 @@ print(f"DEBUG: Initial users dictionary (empty): {users}")
 
 # Use API key from environment variable (Required for security)
 HF_TOKEN = os.environ.get("HF_TOKEN")
-if not HF_TOKEN:
-    print("WARNING: HF_TOKEN environment variable not set. AI Features will not work.")
+client = None
 
-client = OpenAI(
-    base_url="https://router.huggingface.co/v1",
-    api_key=HF_TOKEN,
-)
+if HF_TOKEN:
+    try:
+        client = OpenAI(
+            base_url="https://router.huggingface.co/v1",
+            api_key=HF_TOKEN,
+        )
+        print("✅ OpenAI client initialized successfully.")
+    except Exception as e:
+        print(f"❌ Failed to initialize OpenAI client: {e}")
+else:
+    print("⚠️ HF_TOKEN environment variable not set. AI features will be disabled.")
 
 # LMS Context for CodeCanvas
 LMS_CONTEXT = """You are an AI learning assistant for CodeCanvas, an online Learning Management System (LMS). 
@@ -277,6 +283,9 @@ def ai_assistant():
 
 @app.route("/chat", methods=["POST"])
 def chat():
+    if not client:
+        return jsonify({"error": "AI Assistant is currently unavailable (HF_TOKEN not configured)."}), 503
+
     data = request.get_json()
     user_message = data.get("message", "")
 
